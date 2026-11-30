@@ -28,11 +28,15 @@ def pixels(rows, x, y, scale=1, colors=None):
                    for row, line in enumerate(rows) for col, c in enumerate(line) if c in colors)
 
 
-def text(value, x, y, scale=1):
+def text_width(value):
+    return sum(len(FONT[c][0]) + 1 for c in value.upper()) - 1
+
+
+def text(value, x, y, scale=1, color=INK):
     result = ''
     for c in value.upper():
         assert c in FONT, f'Unsupported pixel character: {c}'
-        result += ''.join(rect(x + col * scale, y + row * scale, scale, scale, INK)
+        result += ''.join(rect(x + col * scale, y + row * scale, scale, scale, color)
                           for row, line in enumerate(FONT[c]) for col, p in enumerate(line) if p == '#')
         x += (len(FONT[c][0]) + 1) * scale
     return result
@@ -53,10 +57,42 @@ def card(x, y, w, h):
             + rect(x + 1, y + h - 2, w - 2, 1, '#b9b5aa'))
 
 
+def heading(title, number=None, scale=3):
+    x = 21 if number else 6
+    w = x + text_width(title) + 3
+    body = card(0, 0, w, 16) + rect(1, 16, w, 1, INK) + rect(w, 1, 1, 16, INK)
+    body += rect(x - 1, 8, text_width(title) + 2, 4, YELLOW) + text(title, x, 4)
+    if number:
+        body += text(number, 6, 4, color=BLUE)
+    label = f'{number} {title}' if number else title
+    return svg((w + 1) * scale, 17 * scale, f'<g transform="scale({scale})">{body}</g>', label)
+
+
+def project_card(project, rows, w=440):
+    lines = textwrap.wrap(project['description'], width=34)
+    lang_y = 62 + rows * 22  # same row count for every card so grid rows line up
+    h = lang_y + 34
+    body = rect(6, 6, w - 6, h - 6, INK) + card(0, 0, w - 6, h - 6)
+    body += rect(12, 12, w - 30, 28, YELLOW) + text(project['name'], 22, 19, 2)
+    for i, line in enumerate(lines):
+        assert text_width(line) * 1.8 <= w - 50, f'Project line too wide: {line}'
+        body += text(line, 22, 54 + i * 22, 1.8)
+    body += rect(22, lang_y, 12, 12, BLUE) + text(project['language'], 42, lang_y, 1.8)
+    return svg(w, h, body, project['name'], project['description'])
+
+
+def resume_icon(label, lang):
+    page = ['..###########.....', '..#ooooooooo##....', '..#o*******o#o#...',
+            '..#ooooooooo####..'] + ['..#oooooooooooo#..'] * 5 + ['..#************#..'] * 8 + ['..##############..']
+    page[5] = '..#o**********o#..'
+    body = f'<g transform="scale(3)">{card(2, 2, 16, 16)}</g>'
+    body += pixels(page, 12, 12, scale=2) + text(lang, 19, 31, 2, color=PAPER)
+    return svg(60, 60, body, label)
+
+
 def build():
     cfg = json.loads((ROOT / 'profile.json').read_text(encoding='utf-8'))
     logos = json.loads((ROOT / 'scripts/logo-pixels.json').read_text(encoding='utf-8'))
-    versions = {}
     for item in cfg['stack']:
         logo = logos[item['id']]
         body = f'<g transform="scale(3)">{card(2, 2, 16, 16)}</g>'
@@ -64,7 +100,19 @@ def build():
         image = svg(60, 60, body, item['label'])
         path = f'imgs/icons/lang-{item["id"]}.svg'
         (ROOT / path).write_text(image, encoding='utf-8')
-        versions[path] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+
+    images = {f'imgs/icons/resume-{lang.lower()}.svg': resume_icon(f'Resume ({lang})', lang)
+              for lang in ('EN', 'PT')}
+    for i, (key, title) in enumerate(cfg['sections'].items(), 1):
+        images[f'imgs/headings/{key}.svg'] = heading(title, f'{i:02d}')
+    for group in cfg['stack_groups']:
+        images[f'imgs/headings/{group.lower()}.svg'] = heading(group, scale=2)
+    rows = max(len(textwrap.wrap(p['description'], width=34)) for p in cfg['projects'])
+    for project in cfg['projects']:
+        images[f'imgs/projects/{project["name"]}.svg'] = project_card(project, rows)
+    for path, image in images.items():
+        (ROOT / path).parent.mkdir(exist_ok=True)
+        (ROOT / path).write_text(image, encoding='utf-8')
 
     computer = [
         '.############.', '##oooooooooo##', '#o**********o#',
@@ -94,7 +142,6 @@ def build():
     description = ' '.join(' '.join(p) for p in cfg['window']['paragraphs'])
     (ROOT / 'imgs/banner.svg').write_text(svg(900, height, body,
         'Gabriel Zaniqueli Beltrame - Full Stack Developer', description), encoding='utf-8')
-    versions['imgs/banner.svg'] = hashlib.sha256((ROOT / 'imgs/banner.svg').read_bytes()).hexdigest()[:12]
     md_path = ROOT / 'README.md'
     md = md_path.read_text(encoding='utf-8')
     banner = ('<p align="center">\n  <img src="./imgs/banner.svg" '
@@ -104,16 +151,15 @@ def build():
     else:
         md, count = re.subn(r'\A<p align="center">.*?</p>', lambda _: banner, md, count=1, flags=re.S)
         assert count == 1, 'Expected profile banner at the start of README'
-    for path, version in versions.items():
-        md = re.sub(r'src="\./' + re.escape(path) + r'(?:\?v=[a-f0-9]+)?"',
-                    lambda _: f'src="./{path}?v={version}"', md)
-    md_path.write_text(md, encoding='utf-8')
-    for path in re.findall(r'src="\./([^"]+)"', md):
-        path = path.split('?', 1)[0]
+    def versioned(match):
+        path = match[1]
         assert (ROOT / path).is_file(), f'Missing image: {path}'
         if path.endswith('.svg'):
             ET.parse(ROOT / path)
-    print('Built banner and all 19 technology icons; SVGs and image references verified.')
+        return f'src="./{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]}"'
+    md = re.sub(r'src="\./([^"?]+)(?:\?v=[a-f0-9]+)?"', versioned, md)
+    md_path.write_text(md, encoding='utf-8')
+    print('Built banner, icons, headings and project cards; SVGs and image references verified.')
 
 
 if __name__ == '__main__':
