@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./imgs/banner.svg?v=f4277e8d7511" alt="Full stack developer building web apps with Angular, React and Spring Boot. Lately writing Go: a terminal SSH/SFTP client and an HTTP load balancer from scratch." width="900">
+  <img src="./imgs/banner.svg?v=aeb100b84034" alt="Full stack developer building web apps with Angular, React and Spring Boot. I also enjoy building developer tools, networking services and system design projects, mostly in Go." width="900">
 </p>
 
 <p><img src="./imgs/headings/stack.svg?v=642fb225ad5c" alt="01 Tech stack"></p>
