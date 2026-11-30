@@ -1,21 +1,19 @@
 {
   "name": "Gabriel",
-  "figlet_font": "standard",
-  "width": 72,
-  "side_art": "side-art.txt",
   "window": {
     "title": "~/about.txt",
     "paragraphs": [
       [
-        "Web applications with Angular, React and Spring Boot."
+        "Full stack developer building web apps with Angular, React and Spring Boot."
       ],
       [
-        "Software architecture, automation and developer tools."
+        "Lately writing Go: a terminal SSH/SFTP client and an HTTP load balancer from scratch."
       ]
     ]
   },
   "sections": {
     "stack": "Tech stack",
+    "projects": "Projects",
     "social": "Connect"
   },
   "stack": [
@@ -32,8 +30,8 @@
       "label": "Go"
     },
     {
-      "id": "csharp",
-      "label": "C#"
+      "id": "rust",
+      "label": "Rust"
     },
     {
       "id": "python",
@@ -68,10 +66,6 @@
       "label": "PostgreSQL"
     },
     {
-      "id": "mysql",
-      "label": "MySQL"
-    },
-    {
       "id": "redis",
       "label": "Redis"
     },
@@ -84,23 +78,28 @@
       "label": "Kubernetes"
     },
     {
+      "id": "githubactions",
+      "label": "GitHub Actions"
+    },
+    {
       "id": "grafana",
       "label": "Grafana"
     },
     {
       "id": "prometheus",
       "label": "Prometheus"
-    },
-    {
-      "id": "jenkins",
-      "label": "Jenkins"
     }
   ],
   "socials": [
     {
-      "id": "website",
-      "label": "Resume",
+      "id": "resume-en",
+      "label": "Resume (EN)",
       "url": "./Resume.pdf"
+    },
+    {
+      "id": "resume-pt",
+      "label": "Currículo (PT)",
+      "url": "./Curr%C3%ADculo.pdf"
     },
     {
       "id": "linkedin",
@@ -123,5 +122,37 @@
       "",
       "[Process completed]"
     ]
-  }
+  },
+  "stack_groups": [
+    "Languages",
+    "Frontend",
+    "Backend",
+    "DevOps"
+  ],
+  "projects": [
+    {
+      "name": "route22",
+      "language": "Go",
+      "url": "https://github.com/gabrzb/route22",
+      "description": "Terminal SSH and SFTP client for Linux, macOS and Windows."
+    },
+    {
+      "name": "load-balancer",
+      "language": "Go",
+      "url": "https://github.com/gabrzb/load-balancer",
+      "description": "HTTP load balancer with round-robin routing, health checks and failover. Standard library only."
+    },
+    {
+      "name": "auth-fullstack",
+      "language": "Angular + Spring Boot",
+      "url": "https://github.com/gabrzb/auth-fullstack",
+      "description": "Full stack authentication app with an Angular client and a Spring Boot API."
+    },
+    {
+      "name": "chess-go",
+      "language": "Go",
+      "url": "https://github.com/gabrzb/chess-go",
+      "description": "Desktop and terminal chess with local multiplayer and an AI opponent."
+    }
+  ]
 }

@@ -88,34 +88,6 @@
       "....e.fffff.e....."
     ]
   },
-  "csharp": {
-    "palette": {
-      "a": "#ffffff",
-      "f": "#9b4f96",
-      "g": "#83408d",
-      "h": "#68217a"
-    },
-    "rows": [
-      "........ff........",
-      "......ffffff......",
-      "....ffffffffff....",
-      "..fffffffhhhffff..",
-      ".ffffffffhhhhfffg.",
-      ".ffffaaaaahhhhfhh.",
-      ".fffaafffaahahahh.",
-      ".ffaaffffffaaaaaf.",
-      ".ffaaffffghhahahh.",
-      ".ffaafffghhaaaaah.",
-      ".ffaafghhhhhahahh.",
-      ".fffaafhhaahhhhhh.",
-      ".fghfaaaaahhhhhhh.",
-      ".ghhhffffhhhhhhhh.",
-      "..hhhhgffhhghhh...",
-      "....hhhhhhhhhh....",
-      "......hhhhhh......",
-      "........hh........"
-    ]
-  },
   "python": {
     "palette": {
       "a": "#ffe66d",
@@ -292,39 +264,6 @@
       "......aaaaaa......"
     ]
   },
-  "nodejs": {
-    "palette": {
-      "a": "#65b849",
-      "b": "#5dae47",
-      "c": "#57a745",
-      "d": "#50a142",
-      "e": "#4c9a41",
-      "f": "#45933f",
-      "g": "#40893f",
-      "h": "#3f863f",
-      "i": "#fbfaf6"
-    },
-    "rows": [
-      "........cd........",
-      "......bbccee......",
-      "....aaabccdeed....",
-      "..aaaaabccdeeddd..",
-      ".daaaaabccdeeedde.",
-      ".gaaaaabccdeeeedg.",
-      ".feaaaiiciiiieefg.",
-      ".ffbaaaicideefegg.",
-      ".ffeaaaiciiiifggg.",
-      ".ffgcaaiccdeifggg.",
-      ".ffgiaaiccdeifggg.",
-      ".ffhhiibciiiifggg.",
-      ".fhhhgbbccdeefghg.",
-      ".ghhhhebccdeefghh.",
-      "..ghhhhcccdeefgg..",
-      "....hhhfccdeef....",
-      "......hhdcde......",
-      "........fc........"
-    ]
-  },
   "postgresql": {
     "palette": {
       "b": "#dbe3e9",
@@ -354,31 +293,6 @@
       "........edffef....",
       ".........cffch....",
       ".........gddg....."
-    ]
-  },
-  "mysql": {
-    "palette": {
-      "a": "#00618a"
-    },
-    "rows": [
-      "aaa...............",
-      "a.aaaa............",
-      "aa...aaa..........",
-      ".a..a..aa.........",
-      ".aa.....aa........",
-      "..a......a........",
-      "..aa......a.......",
-      "...a......aa......",
-      "..a........a......",
-      "..a........a......",
-      "..a.aa......a.....",
-      "...aaa......aa....",
-      "...aa.a.......aa..",
-      "................a.",
-      "..............aaa.",
-      "..............aa..",
-      "...............aa.",
-      ".................a"
     ]
   },
   "redis": {
@@ -533,35 +447,87 @@
       "......aaaaaa......"
     ]
   },
-  "jenkins": {
+  "rust": {
     "palette": {
-      "a": "#f7f3ed",
-      "b": "#f0d6b7",
-      "c": "#838b8d",
-      "d": "#355061",
-      "e": "#d53834",
-      "f": "#5d3434",
-      "g": "#242122"
+      "a": "#1d1c1a"
     },
     "rows": [
-      ".......fccd.......",
-      ".....dcbbbbc......",
-      ".....ccbcbbcf.....",
-      "....fccbbbbbc.....",
-      "...ffdcbbcbccg....",
-      "...eccbbbbbccf....",
-      "..feecbbbccceef...",
-      "..feefbbbccceef...",
-      "..feefcbcbcdfef...",
-      "..feddddefefdef...",
-      "..ffddddefcddef...",
-      "..gedddddccdfe....",
-      "...fddddddfdfc....",
-      "....dddaaacccbc...",
-      "....dddaaacdccd...",
-      ".....ggbaacd......",
-      ".......caabd......",
-      ".......dccc......."
+      ".......a..a.......",
+      "....a.aaaaaa.a....",
+      "...aaaaaaaaaaaa...",
+      "..aaaa......aaaa..",
+      ".aaa..........aaa.",
+      "..a..aaaaaa....a..",
+      ".aa...aa..aa...aa.",
+      "aaa...aa..aa...aaa",
+      ".a....aaaaa.....a.",
+      ".a....aa.aa.....a.",
+      "aaa...aa..aa...aaa",
+      ".aa..aaa..aaa..aa.",
+      "..a............a..",
+      ".aaa..........aaa.",
+      "..aaaa......aaaa..",
+      "...aaaaaaaaaaaa...",
+      "....a.aaaaaa.a....",
+      ".......a..a......."
+    ]
+  },
+  "githubactions": {
+    "palette": {
+      "a": "#2088ff"
+    },
+    "rows": [
+      "..................",
+      "..................",
+      "..aa..............",
+      ".aaaa....aaaaa....",
+      "..aa....aaa.aaa...",
+      "..a....aa.....aa..",
+      "..a...aa..a....aa.",
+      "..a...a...aaa...a.",
+      "..aaaaa...aaaa..a.",
+      "..aaaaa...aaa...a.",
+      "..a...a...a.....a.",
+      "..a...aa.......aa.",
+      "..a....aa.....aa..",
+      "..aa....aaa.aaa...",
+      ".aaaa....aaaaa....",
+      "..aa..............",
+      "..................",
+      ".................."
+    ]
+  },
+  "nodejs": {
+    "palette": {
+      "a": "#65b849",
+      "b": "#5dae47",
+      "c": "#57a745",
+      "d": "#50a142",
+      "e": "#4c9a41",
+      "f": "#45933f",
+      "g": "#40893f",
+      "h": "#3f863f",
+      "i": "#fbfaf6"
+    },
+    "rows": [
+      "........cd........",
+      "......bbccee......",
+      "....aaabccdeed....",
+      "..aaaaabccdeeddd..",
+      ".daaaaabccdeeedde.",
+      ".gaaaaabccdeeeedg.",
+      ".feaaaiiciiiieefg.",
+      ".ffbaaaicideefegg.",
+      ".ffeaaaiciiiifggg.",
+      ".ffgcaaiccdeifggg.",
+      ".ffgiaaiccdeifggg.",
+      ".ffhhiibciiiifggg.",
+      ".fhhhgbbccdeefghg.",
+      ".ghhhhebccdeefghh.",
+      "..ghhhhcccdeefgg..",
+      "....hhhfccdeef....",
+      "......hhdcde......",
+      "........fc........"
     ]
   }
 }
