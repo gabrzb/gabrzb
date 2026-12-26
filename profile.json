@@ -4,10 +4,10 @@
     "title": "~/about.txt",
     "paragraphs": [
       [
-        "Full stack developer building web apps with Angular, React and Spring Boot."
+        "I turn loosely defined problems into working software, from the data model to the screen people use every day."
       ],
       [
-        "I also enjoy building developer tools, networking services and system design projects, mostly in Go."
+        "My work covers the full cycle: shaping the scope, designing the API, building the interface, and keeping the system stable and easy to change as it grows."
       ]
     ]
   },
@@ -18,20 +18,20 @@
   },
   "stack": [
     {
-      "id": "java",
-      "label": "Java"
-    },
-    {
-      "id": "typescript",
-      "label": "TypeScript"
-    },
-    {
       "id": "go",
       "label": "Go"
     },
     {
       "id": "rust",
       "label": "Rust"
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript"
+    },
+    {
+      "id": "java",
+      "label": "Java"
     },
     {
       "id": "python",
@@ -131,22 +131,23 @@
   ],
   "projects": [
     {
+      "name": "pauta",
+      "language": "Laravel Go + MyGo",
+      "url": "https://github.com/gabrzb/pauta",
+      "description": "Self-hosted team chat with channels, threads, search and files, for desktop and Android."
+    },
+    {
+      "name": "keepo",
+      "language": "Rust Rune",
+      "color": "#e8730c",
+      "url": "https://github.com/gabrzb/keepo",
+      "description": "Offline password manager for desktop and Android. One encrypted file, no account, no server."
+    },
+    {
       "name": "route22",
       "language": "Go",
       "url": "https://github.com/gabrzb/route22",
       "description": "Terminal SSH and SFTP client for Linux, macOS and Windows."
-    },
-    {
-      "name": "load-balancer",
-      "language": "Go",
-      "url": "https://github.com/gabrzb/load-balancer",
-      "description": "HTTP load balancer with round-robin routing, health checks and failover. Standard library only."
-    },
-    {
-      "name": "auth-fullstack",
-      "language": "Angular + Spring Boot",
-      "url": "https://github.com/gabrzb/auth-fullstack",
-      "description": "Full stack authentication app with an Angular client and a Spring Boot API."
     },
     {
       "name": "chess-go",

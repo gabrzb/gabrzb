@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 GLYPHS = json.loads((ROOT / 'scripts/pixel-glyphs.json').read_text())
 FONT = GLYPHS['font_5x7']
 FONT[':'] = ['.', '#', '.', '.', '#', '.', '.']
-PAPER, INK, BLUE, YELLOW = '#fbfaf6', '#1d1c1a', '#1846b8', '#f2c230'
+PAPER, INK, BLUE, LIGHT_BLUE = '#fbfaf6', '#1d1c1a', '#1846b8', '#9cc3f5'
+MINT, LILAC = '#7fd1ae', '#c3aef0'
+SECTION_COLORS = {'stack': MINT, 'projects': LILAC, 'social': LIGHT_BLUE}
 
 
 def rect(x, y, w, h, color):
@@ -23,7 +25,7 @@ def rect(x, y, w, h, color):
 
 def pixels(rows, x, y, scale=1, colors=None):
     if colors is None:
-        colors = {'#': INK, '*': BLUE, 'o': YELLOW}
+        colors = {'#': INK, '*': BLUE, 'o': LIGHT_BLUE}
     return ''.join(rect(x + col * scale, y + row * scale, scale, scale, colors[c])
                    for row, line in enumerate(rows) for col, c in enumerate(line) if c in colors)
 
@@ -57,11 +59,11 @@ def card(x, y, w, h):
             + rect(x + 1, y + h - 2, w - 2, 1, '#b9b5aa'))
 
 
-def heading(title, number=None, scale=3):
+def heading(title, color, number=None, scale=3):
     x = 21 if number else 6
     w = x + text_width(title) + 3
     body = card(0, 0, w, 16) + rect(1, 16, w, 1, INK) + rect(w, 1, 1, 16, INK)
-    body += rect(x - 1, 8, text_width(title) + 2, 4, YELLOW) + text(title, x, 4)
+    body += rect(x - 1, 8, text_width(title) + 2, 4, color) + text(title, x, 4)
     if number:
         body += text(number, 6, 4, color=BLUE)
     label = f'{number} {title}' if number else title
@@ -73,11 +75,11 @@ def project_card(project, rows, w=440):
     lang_y = 62 + rows * 22  # same row count for every card so grid rows line up
     h = lang_y + 34
     body = rect(6, 6, w - 6, h - 6, INK) + card(0, 0, w - 6, h - 6)
-    body += rect(12, 12, w - 30, 28, YELLOW) + text(project['name'], 22, 19, 2)
+    body += rect(12, 12, w - 30, 28, SECTION_COLORS['projects']) + text(project['name'], 22, 19, 2)
     for i, line in enumerate(lines):
         assert text_width(line) * 1.8 <= w - 50, f'Project line too wide: {line}'
         body += text(line, 22, 54 + i * 22, 1.8)
-    body += rect(22, lang_y, 12, 12, BLUE) + text(project['language'], 42, lang_y, 1.8)
+    body += rect(22, lang_y, 12, 12, project.get('color', BLUE)) + text(project['language'], 42, lang_y, 1.8)
     return svg(w, h, body, project['name'], project['description'])
 
 
@@ -104,9 +106,9 @@ def build():
     images = {f'imgs/icons/resume-{lang.lower()}.svg': resume_icon(f'Resume ({lang})', lang)
               for lang in ('EN', 'PT')}
     for i, (key, title) in enumerate(cfg['sections'].items(), 1):
-        images[f'imgs/headings/{key}.svg'] = heading(title, f'{i:02d}')
+        images[f'imgs/headings/{key}.svg'] = heading(title, SECTION_COLORS[key], f'{i:02d}')
     for group in cfg['stack_groups']:
-        images[f'imgs/headings/{group.lower()}.svg'] = heading(group, scale=2)
+        images[f'imgs/headings/{group.lower()}.svg'] = heading(group, SECTION_COLORS['stack'], scale=2)
     rows = max(len(textwrap.wrap(p['description'], width=34)) for p in cfg['projects'])
     for project in cfg['projects']:
         images[f'imgs/projects/{project["name"]}.svg'] = project_card(project, rows)
@@ -114,12 +116,12 @@ def build():
         (ROOT / path).parent.mkdir(exist_ok=True)
         (ROOT / path).write_text(image, encoding='utf-8')
 
-    computer = [
-        '.############.', '##oooooooooo##', '#o**********o#',
-        '#o*##*******o#', '#o***##*****o#', '#o*##*******o#',
-        '#o*****###**o#', '#o**********o#', '##oooooooooo##',
-        '.############.', '......##......', '...########...',
-        '..##########..',
+    console = [
+        '.############.', '.#oooooooooo#.', '.#o########o#.',
+        '.#o#******#o#.', '.#o#*#**#*#o#.', '.#o#******#o#.',
+        '.#o########o#.', '.#oooooooooo#.', '.#oo#ooooo*o#.',
+        '.#o###oo*ooo#.', '.#oo#ooooooo#.', '.#oooo##oooo#.',
+        '.############.',
     ]
     lines = []
     for paragraph in cfg['window']['paragraphs']:
@@ -129,12 +131,12 @@ def build():
     body_y = 236
     height = body_y + len(lines) * 23 + 72
     body = rect(6, 6, 894, height - 6, INK) + card(0, 0, 894, height - 6)
-    body += rect(18, 18, 858, 30, YELLOW) + text('GABRZB / PROFILE', 30, 27, 2)
-    body += text(cfg['name'], 36, 78, 7) + pixels(computer, 744, 66, 8)
+    body += rect(18, 18, 858, 30, LIGHT_BLUE) + text('GABRZB / PROFILE', 30, 27, 2)
+    body += text(cfg['name'], 36, 78, 7) + pixels(console, 744, 66, 8)
     body += text('FULL STACK DEVELOPER / BRAZIL', 38, 148, 2)
     body += rect(18, 196, 858, height - 220, INK) + rect(21, 199, 852, height - 226, PAPER)
     body += rect(21, 199, 852, 25, '#e6e2d8') + text('ABOUT.TXT', 36, 207, 1.5)
-    for x, color in [(820, BLUE), (838, YELLOW), (856, INK)]:
+    for x, color in [(820, BLUE), (838, LIGHT_BLUE), (856, INK)]:
         body += rect(x, 207, 9, 9, color)
     for i, line in enumerate(lines):
         assert sum(len(FONT[c][0]) + 1 for c in line.upper()) * 1.8 <= 810, 'Banner line exceeds window'
