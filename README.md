@@ -30,7 +30,7 @@
 
 <p><img src="./imgs/headings/devops.svg?v=a9702d8e57d3" alt="DevOps"></p>
 <p>
-  <img src="./imgs/icons/lang-docker.svg?v=ba662b503915" alt="Docker" title="Docker" width="60" height="60"
+  <img src="./imgs/icons/lang-docker.svg?v=13ca2a5a3cbd" alt="Docker" title="Docker" width="60" height="60"
   ><img src="./imgs/icons/lang-kubernetes.svg?v=28b11e5aa20a" alt="Kubernetes" title="Kubernetes" width="60" height="60"
   ><img src="./imgs/icons/lang-githubactions.svg?v=31cb7795cc10" alt="GitHub Actions" title="GitHub Actions" width="60" height="60"
   ><img src="./imgs/icons/lang-grafana.svg?v=916fdedac945" alt="Grafana" title="Grafana" width="60" height="60"
