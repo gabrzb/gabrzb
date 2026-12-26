@@ -48,10 +48,10 @@
 <p><img src="./imgs/headings/projects.svg?v=f183c060e473" alt="02 Projects"></p>
 
 <p>
-  <a href="https://github.com/gabrzb/pauta"><img src="./imgs/projects/pauta.svg?v=a17aec6c0a95" alt="pauta: Self-hosted team chat with channels, threads, search and files, for desktop and Android. Laravel Go + MyGo." width="440"></a>
-  <a href="https://github.com/gabrzb/keepo"><img src="./imgs/projects/keepo.svg?v=34e7d3b400e6" alt="keepo: Offline password manager for desktop and Android. One encrypted file, no account, no server. Rust Rune." width="440"></a>
-  <a href="https://github.com/gabrzb/route22"><img src="./imgs/projects/route22.svg?v=4094b88cd712" alt="route22: Terminal SSH and SFTP client for Linux, macOS and Windows. Go." width="440"></a>
-  <a href="https://github.com/gabrzb/chess-go"><img src="./imgs/projects/chess-go.svg?v=6a7f8d962940" alt="chess-go: Desktop and terminal chess with local multiplayer and an AI opponent. Go." width="440"></a>
+  <a href="https://github.com/gabrzb/pauta"><img src="./imgs/projects/pauta.svg?v=a17aec6c0a95" alt="pauta: Self-hosted team chat with channels, threads, search and files, for desktop and Android. Laravel Go + MyGo." width="415"></a>
+  <a href="https://github.com/gabrzb/keepo"><img src="./imgs/projects/keepo.svg?v=34e7d3b400e6" alt="keepo: Offline password manager for desktop and Android. One encrypted file, no account, no server. Rust Rune." width="415"></a>
+  <a href="https://github.com/gabrzb/route22"><img src="./imgs/projects/route22.svg?v=4094b88cd712" alt="route22: Terminal SSH and SFTP client for Linux, macOS and Windows. Go." width="415"></a>
+  <a href="https://github.com/gabrzb/chess-go"><img src="./imgs/projects/chess-go.svg?v=6a7f8d962940" alt="chess-go: Desktop and terminal chess with local multiplayer and an AI opponent. Go." width="415"></a>
 </p>
 
 <p><img src="./imgs/headings/social.svg?v=f477783ad3d2" alt="03 Connect"></p>
