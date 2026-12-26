@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="./imgs/banner.svg?v=5dbe3a8c5001" alt="I turn loosely defined problems into working software, from the data model to the screen people use every day. My work covers the full cycle: shaping the scope, designing the API, building the interface, and keeping the system stable and easy to change as it grows." width="900">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./imgs/banner-mobile.svg?v=7b7af19cc270">
+    <img src="./imgs/banner.svg?v=5dbe3a8c5001" alt="I turn loosely defined problems into working software, from the data model to the screen people use every day. My work covers the full cycle: shaping the scope, designing the API, building the interface, and keeping the system stable and easy to change as it grows." width="900">
+  </picture>
 </p>
 
 <p><img src="./imgs/headings/stack.svg?v=7abd3034a696" alt="01 Tech stack"></p>

@@ -92,6 +92,37 @@ def resume_icon(label, lang):
     return svg(60, 60, body, label)
 
 
+def banner(cfg, w, wrap, name, art, role_y, window_y):
+    console = [
+        '.############.', '.#oooooooooo#.', '.#o########o#.',
+        '.#o#******#o#.', '.#o#*#**#*#o#.', '.#o#******#o#.',
+        '.#o########o#.', '.#oooooooooo#.', '.#oo#ooooo*o#.',
+        '.#o###oo*ooo#.', '.#oo#ooooooo#.', '.#oooo##oooo#.',
+        '.############.',
+    ]
+    lines = []
+    for paragraph in cfg['window']['paragraphs']:
+        lines += textwrap.wrap(' '.join(paragraph), width=wrap) + ['']
+    if not lines[-1]:
+        lines.pop()
+    body_y = window_y + 40
+    height = body_y + len(lines) * 23 + 72
+    body = rect(6, 6, w - 6, height - 6, INK) + card(0, 0, w - 6, height - 6)
+    body += rect(18, 18, w - 42, 30, LIGHT_BLUE) + text('GABRZB / PROFILE', 30, 27, 2)
+    body += text(cfg['name'], *name) + pixels(console, *art)
+    body += text('FULL STACK DEVELOPER / BRAZIL', 38, role_y, 2)
+    body += rect(18, window_y, w - 42, height - window_y - 24, INK)
+    body += rect(21, window_y + 3, w - 48, height - window_y - 30, PAPER)
+    body += rect(21, window_y + 3, w - 48, 25, '#e6e2d8') + text('ABOUT.TXT', 36, window_y + 11, 1.5)
+    for x, color in [(w - 80, BLUE), (w - 62, LIGHT_BLUE), (w - 44, INK)]:
+        body += rect(x, window_y + 11, 9, 9, color)
+    for i, line in enumerate(lines):
+        assert text_width(line) * 1.8 <= w - 90, 'Banner line exceeds window'
+        body += text(line, 38, body_y + i * 23, 1.8)
+    description = ' '.join(' '.join(p) for p in cfg['window']['paragraphs'])
+    return svg(w, height, body, 'Gabriel Zaniqueli Beltrame - Full Stack Developer', description)
+
+
 def build():
     cfg = json.loads((ROOT / 'profile.json').read_text(encoding='utf-8'))
     logos = json.loads((ROOT / 'scripts/logo-pixels.json').read_text(encoding='utf-8'))
@@ -116,50 +147,27 @@ def build():
         (ROOT / path).parent.mkdir(exist_ok=True)
         (ROOT / path).write_text(image, encoding='utf-8')
 
-    console = [
-        '.############.', '.#oooooooooo#.', '.#o########o#.',
-        '.#o#******#o#.', '.#o#*#**#*#o#.', '.#o#******#o#.',
-        '.#o########o#.', '.#oooooooooo#.', '.#oo#ooooo*o#.',
-        '.#o###oo*ooo#.', '.#oo#ooooooo#.', '.#oooo##oooo#.',
-        '.############.',
-    ]
-    lines = []
-    for paragraph in cfg['window']['paragraphs']:
-        lines += textwrap.wrap(' '.join(paragraph), width=68) + ['']
-    if not lines[-1]:
-        lines.pop()
-    body_y = 236
-    height = body_y + len(lines) * 23 + 72
-    body = rect(6, 6, 894, height - 6, INK) + card(0, 0, 894, height - 6)
-    body += rect(18, 18, 858, 30, LIGHT_BLUE) + text('GABRZB / PROFILE', 30, 27, 2)
-    body += text(cfg['name'], 36, 78, 7) + pixels(console, 744, 66, 8)
-    body += text('FULL STACK DEVELOPER / BRAZIL', 38, 148, 2)
-    body += rect(18, 196, 858, height - 220, INK) + rect(21, 199, 852, height - 226, PAPER)
-    body += rect(21, 199, 852, 25, '#e6e2d8') + text('ABOUT.TXT', 36, 207, 1.5)
-    for x, color in [(820, BLUE), (838, LIGHT_BLUE), (856, INK)]:
-        body += rect(x, 207, 9, 9, color)
-    for i, line in enumerate(lines):
-        assert sum(len(FONT[c][0]) + 1 for c in line.upper()) * 1.8 <= 810, 'Banner line exceeds window'
-        body += text(line, 38, body_y + i * 23, 1.8)
+    (ROOT / 'imgs/banner.svg').write_text(
+        banner(cfg, 900, 68, (36, 78, 7), (744, 66, 8), 148, 196), encoding='utf-8')
+    (ROOT / 'imgs/banner-mobile.svg').write_text(
+        banner(cfg, 440, 32, (36, 84, 5), (320, 64, 6), 156, 188), encoding='utf-8')
     description = ' '.join(' '.join(p) for p in cfg['window']['paragraphs'])
-    (ROOT / 'imgs/banner.svg').write_text(svg(900, height, body,
-        'Gabriel Zaniqueli Beltrame - Full Stack Developer', description), encoding='utf-8')
     md_path = ROOT / 'README.md'
     md = md_path.read_text(encoding='utf-8')
-    banner = ('<p align="center">\n  <img src="./imgs/banner.svg" '
-              f'alt="{html.escape(description, quote=True)}" width="900">\n</p>')
+    banner_html = ('<p align="center">\n  <picture>\n    <source media="(max-width: 600px)" srcset="./imgs/banner-mobile.svg">\n    <img src="./imgs/banner.svg" '
+              f'alt="{html.escape(description, quote=True)}" width="900">\n  </picture>\n</p>')
     if md.startswith('```text'):
-        md = re.sub(r'\A```text\n.*?\n```', lambda _: banner, md, count=1, flags=re.S)
+        md = re.sub(r'\A```text\n.*?\n```', lambda _: banner_html, md, count=1, flags=re.S)
     else:
-        md, count = re.subn(r'\A<p align="center">.*?</p>', lambda _: banner, md, count=1, flags=re.S)
+        md, count = re.subn(r'\A<p align="center">.*?</p>', lambda _: banner_html, md, count=1, flags=re.S)
         assert count == 1, 'Expected profile banner at the start of README'
     def versioned(match):
-        path = match[1]
+        attr, path = match.groups()
         assert (ROOT / path).is_file(), f'Missing image: {path}'
         if path.endswith('.svg'):
             ET.parse(ROOT / path)
-        return f'src="./{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]}"'
-    md = re.sub(r'src="\./([^"?]+)(?:\?v=[a-f0-9]+)?"', versioned, md)
+        return f'{attr}="./{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]}"'
+    md = re.sub(r'(src|srcset)="\./([^"?]+)(?:\?v=[a-f0-9]+)?"', versioned, md)
     md_path.write_text(md, encoding='utf-8')
     print('Built banner, icons, headings and project cards; SVGs and image references verified.')
 
