@@ -15,8 +15,8 @@ GLYPHS = json.loads((ROOT / 'scripts/pixel-glyphs.json').read_text())
 FONT = GLYPHS['font_5x7']
 FONT[':'] = ['.', '#', '.', '.', '#', '.', '.']
 PAPER, INK, BLUE, LIGHT_BLUE = '#fbfaf6', '#1d1c1a', '#1846b8', '#9cc3f5'
-MINT, LILAC = '#7fd1ae', '#c3aef0'
-SECTION_COLORS = {'stack': MINT, 'projects': LILAC, 'social': LIGHT_BLUE}
+MINT, LILAC, PEACH = '#7fd1ae', '#c3aef0', '#f9bd8f'
+SECTION_COLORS = {'stack': MINT, 'projects': LILAC, 'social': PEACH}
 
 
 def rect(x, y, w, h, color):
@@ -88,7 +88,7 @@ def resume_icon(label, lang):
             '..#ooooooooo####..'] + ['..#oooooooooooo#..'] * 5 + ['..#************#..'] * 8 + ['..##############..']
     page[5] = '..#o**********o#..'
     body = f'<g transform="scale(3)">{card(2, 2, 16, 16)}</g>'
-    body += pixels(page, 12, 12, scale=2) + text(lang, 19, 31, 2, color=PAPER)
+    body += pixels(page, 12, 12, 2, {'#': INK, '*': BLUE, 'o': SECTION_COLORS['social']}) + text(lang, 19, 31, 2, color=PAPER)
     return svg(60, 60, body, label)
 
 

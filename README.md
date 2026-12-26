@@ -57,11 +57,11 @@
   <a href="https://github.com/gabrzb/chess-go"><img src="./imgs/projects/chess-go.svg?v=6a7f8d962940" alt="chess-go: Desktop and terminal chess with local multiplayer and an AI opponent. Go." width="415"></a>
 </p>
 
-<p><img src="./imgs/headings/social.svg?v=f477783ad3d2" alt="03 Connect"></p>
+<p><img src="./imgs/headings/social.svg?v=2565e5324cd3" alt="03 Connect"></p>
 
 <p>
-  <a href="./Resume.pdf"><img src="./imgs/icons/resume-en.svg?v=530d8db1dc98" alt="Resume in English" title="Resume (EN)" width="60" height="60"></a
-  ><a href="./Curr%C3%ADculo.pdf"><img src="./imgs/icons/resume-pt.svg?v=057dffa862b8" alt="Currículo em português" title="Currículo (PT)" width="60" height="60"></a
+  <a href="./Resume.pdf"><img src="./imgs/icons/resume-en.svg?v=823e9ad56079" alt="Resume in English" title="Resume (EN)" width="60" height="60"></a
+  ><a href="./Curr%C3%ADculo.pdf"><img src="./imgs/icons/resume-pt.svg?v=3fc9be80c63b" alt="Currículo em português" title="Currículo (PT)" width="60" height="60"></a
   ><a href="https://www.linkedin.com/in/gabriel-zaniqueli/"><img src="./imgs/icons/linkedin.svg?v=a395c8ace40d" alt="LinkedIn" title="LinkedIn" width="60" height="60"></a
   ><a href="https://github.com/gabrzb"><img src="./imgs/icons/github.svg?v=7a8b45277356" alt="GitHub" title="GitHub" width="60" height="60"></a
   ><a href="mailto:contatozaniqueli@gmail.com"><img src="./imgs/icons/email.svg?v=987ca10f3660" alt="Send me an email" title="Email" width="60" height="60"></a>
