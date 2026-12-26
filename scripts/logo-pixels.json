@@ -209,36 +209,6 @@
       "........a........."
     ]
   },
-  "flutter": {
-    "palette": {
-      "a": "#3fb6d3",
-      "c": "#27aacd",
-      "d": "#2483b4",
-      "e": "#195a9b",
-      "g": "#19599a",
-      "h": "#1a5598"
-    },
-    "rows": [
-      "..........aaaaaa..",
-      ".........aaaaaa...",
-      ".......aaaaaa.....",
-      "......aaaaaa......",
-      ".....aaaaaa.......",
-      "....aaaaaa........",
-      "...aaaaaa.........",
-      "..aaaaaa..........",
-      ".aaaaaa...aaaaaa..",
-      ".aaaaa...aaaaaa...",
-      "..aaa...aaaaaa....",
-      "...a...ccaaaa.....",
-      "......ccccaa......",
-      "......ccccd.......",
-      "......cccdhg......",
-      ".......cdhggee....",
-      ".........egggge...",
-      "..........egggge.."
-    ]
-  },
   "spring": {
     "palette": {
       "a": "#77bc1f"
@@ -605,6 +575,56 @@
       "..aaa........aaa..",
       "....aaaaaaaaaa....",
       "..................",
+      ".................."
+    ]
+  },
+  "laravel": {
+    "palette": {
+      "a": "#f0513f"
+    },
+    "rows": [
+      "...aa.............",
+      ".aa..aa...........",
+      "a......a.....aa...",
+      "aaa..aaa...aa..aa.",
+      "a..aa..a..a......a",
+      "a..a...a..aaa..aaa",
+      "a..a...a..a..aa..a",
+      "a..a...a..a..a...a",
+      "a..a...a.aa..a...a",
+      "a..a...aa..aaa.aa.",
+      "a..a.aa......aa...",
+      "a..aa......aaa....",
+      "a....aa..aa..a....",
+      "a......aa....a....",
+      ".aa....a...aa.....",
+      "...aa..a.aa.......",
+      ".....aaaa.........",
+      ".................."
+    ]
+  },
+  "hermes": {
+    "palette": {
+      "a": "#1d1c1a"
+    },
+    "rows": [
+      "......aaaaaa......",
+      "....aaaaa..aaa....",
+      "...aaaaaaa..aaa...",
+      "..aaaaaaaaa..aaa..",
+      "..aaaaaaaaaa.aaaa.",
+      "..aaaaaaaaaaaaaaa.",
+      "..aaa.aaa.aaaaaaa.",
+      "..aa.......aaaaaa.",
+      "..a.a..aa..aaaaaa.",
+      "..a.a..aa..aaaaaa.",
+      "..a........aaaaaa.",
+      "..a........aaaaaa.",
+      "..aa..aa...aaaaaa.",
+      "..aaa.....aaaaaaa.",
+      "a.aaaa...aaaaaaaa.",
+      "aaaaaa...aaaaaaa.a",
+      ".aaaa.....aaaaaaaa",
       ".................."
     ]
   }

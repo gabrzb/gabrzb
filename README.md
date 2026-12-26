@@ -16,18 +16,14 @@
   ><img src="./imgs/icons/lang-python.svg?v=d4579e0b36b9" alt="Python" title="Python" width="60" height="60">
 </p>
 
-<p><img src="./imgs/headings/frontend.svg?v=2272faa1edd3" alt="Frontend"></p>
+<p><img src="./imgs/headings/full-stack.svg?v=abc7b41fe9ea" alt="Full Stack"></p>
 <p>
-  <img src="./imgs/icons/lang-angular.svg?v=5ffb958a580b" alt="Angular" title="Angular" width="60" height="60"
-  ><img src="./imgs/icons/lang-react.svg?v=8c097976029c" alt="React" title="React" width="60" height="60"
+  <img src="./imgs/icons/lang-react.svg?v=8c097976029c" alt="React" title="React" width="60" height="60"
+  ><img src="./imgs/icons/lang-angular.svg?v=5ffb958a580b" alt="Angular" title="Angular" width="60" height="60"
   ><img src="./imgs/icons/lang-astro.svg?v=69b2457f0b31" alt="Astro" title="Astro" width="60" height="60"
-  ><img src="./imgs/icons/lang-flutter.svg?v=fd12e89f110c" alt="Flutter" title="Flutter" width="60" height="60">
-</p>
-
-<p><img src="./imgs/headings/backend.svg?v=45e8f7005afe" alt="Backend"></p>
-<p>
-  <img src="./imgs/icons/lang-spring.svg?v=5d10b850ef31" alt="Spring Boot" title="Spring Boot" width="60" height="60"
+  ><img src="./imgs/icons/lang-spring.svg?v=5d10b850ef31" alt="Spring Boot" title="Spring Boot" width="60" height="60"
   ><img src="./imgs/icons/lang-nodejs.svg?v=efcd0ba75e4d" alt="Node.js" title="Node.js" width="60" height="60"
+  ><img src="./imgs/icons/lang-laravel.svg?v=c021339dc755" alt="Laravel" title="Laravel" width="60" height="60"
   ><img src="./imgs/icons/lang-postgresql.svg?v=9397fb6ae7fe" alt="PostgreSQL" title="PostgreSQL" width="60" height="60"
   ><img src="./imgs/icons/lang-redis.svg?v=51df1e78e0d3" alt="Redis" title="Redis" width="60" height="60">
 </p>
@@ -45,7 +41,8 @@
 <p>
   <img src="./imgs/icons/lang-claudecode.svg?v=468d5553934f" alt="Claude Code" title="Claude Code" width="60" height="60"
   ><img src="./imgs/icons/lang-codex.svg?v=3dc9812923cf" alt="Codex" title="Codex" width="60" height="60"
-  ><img src="./imgs/icons/lang-githubcopilot.svg?v=d8cf0d5c1047" alt="GitHub Copilot" title="GitHub Copilot" width="60" height="60">
+  ><img src="./imgs/icons/lang-githubcopilot.svg?v=d8cf0d5c1047" alt="GitHub Copilot" title="GitHub Copilot" width="60" height="60"
+  ><img src="./imgs/icons/lang-hermes.svg?v=4279464d4cf3" alt="Hermes Agent" title="Hermes Agent" width="60" height="60">
 </p>
 
 <p><img src="./imgs/headings/projects.svg?v=f183c060e473" alt="02 Projects"></p>

@@ -38,20 +38,16 @@
       "label": "Python"
     },
     {
-      "id": "angular",
-      "label": "Angular"
-    },
-    {
       "id": "react",
       "label": "React"
     },
     {
-      "id": "astro",
-      "label": "Astro"
+      "id": "angular",
+      "label": "Angular"
     },
     {
-      "id": "flutter",
-      "label": "Flutter"
+      "id": "astro",
+      "label": "Astro"
     },
     {
       "id": "spring",
@@ -60,6 +56,10 @@
     {
       "id": "nodejs",
       "label": "Node.js"
+    },
+    {
+      "id": "laravel",
+      "label": "Laravel"
     },
     {
       "id": "postgresql",
@@ -100,6 +100,10 @@
     {
       "id": "githubcopilot",
       "label": "GitHub Copilot"
+    },
+    {
+      "id": "hermes",
+      "label": "Hermes Agent"
     }
   ],
   "socials": [
@@ -137,8 +141,7 @@
   },
   "stack_groups": [
     "Languages",
-    "Frontend",
-    "Backend",
+    "Full Stack",
     "DevOps",
     "AI Tools"
   ],
