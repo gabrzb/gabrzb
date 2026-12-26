@@ -23,15 +23,15 @@
   ><img src="./imgs/icons/lang-astro.svg?v=69b2457f0b31" alt="Astro" title="Astro" width="60" height="60"
   ><img src="./imgs/icons/lang-spring.svg?v=5d10b850ef31" alt="Spring Boot" title="Spring Boot" width="60" height="60"
   ><img src="./imgs/icons/lang-nodejs.svg?v=efcd0ba75e4d" alt="Node.js" title="Node.js" width="60" height="60"
-  ><img src="./imgs/icons/lang-laravel.svg?v=c021339dc755" alt="Laravel" title="Laravel" width="60" height="60"
-  ><img src="./imgs/icons/lang-postgresql.svg?v=9397fb6ae7fe" alt="PostgreSQL" title="PostgreSQL" width="60" height="60"
+  ><img src="./imgs/icons/lang-laravel.svg?v=d8f4a7ec9f80" alt="Laravel" title="Laravel" width="60" height="60"
+  ><img src="./imgs/icons/lang-postgresql.svg?v=78be0fde7f3f" alt="PostgreSQL" title="PostgreSQL" width="60" height="60"
   ><img src="./imgs/icons/lang-redis.svg?v=51df1e78e0d3" alt="Redis" title="Redis" width="60" height="60">
 </p>
 
 <p><img src="./imgs/headings/devops.svg?v=a9702d8e57d3" alt="DevOps"></p>
 <p>
-  <img src="./imgs/icons/lang-docker.svg?v=1afaad902c8e" alt="Docker" title="Docker" width="60" height="60"
-  ><img src="./imgs/icons/lang-kubernetes.svg?v=ec8048df7c50" alt="Kubernetes" title="Kubernetes" width="60" height="60"
+  <img src="./imgs/icons/lang-docker.svg?v=ba662b503915" alt="Docker" title="Docker" width="60" height="60"
+  ><img src="./imgs/icons/lang-kubernetes.svg?v=28b11e5aa20a" alt="Kubernetes" title="Kubernetes" width="60" height="60"
   ><img src="./imgs/icons/lang-githubactions.svg?v=31cb7795cc10" alt="GitHub Actions" title="GitHub Actions" width="60" height="60"
   ><img src="./imgs/icons/lang-grafana.svg?v=916fdedac945" alt="Grafana" title="Grafana" width="60" height="60"
   ><img src="./imgs/icons/lang-prometheus.svg?v=6a74f42e331e" alt="Prometheus" title="Prometheus" width="60" height="60">
