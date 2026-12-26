@@ -108,7 +108,7 @@ def build():
     for i, (key, title) in enumerate(cfg['sections'].items(), 1):
         images[f'imgs/headings/{key}.svg'] = heading(title, SECTION_COLORS[key], f'{i:02d}')
     for group in cfg['stack_groups']:
-        images[f'imgs/headings/{group.lower()}.svg'] = heading(group, SECTION_COLORS['stack'], scale=2)
+        images[f'imgs/headings/{group.lower().replace(" ", "-")}.svg'] = heading(group, SECTION_COLORS['stack'], scale=2)
     rows = max(len(textwrap.wrap(p['description'], width=34)) for p in cfg['projects'])
     for project in cfg['projects']:
         images[f'imgs/projects/{project["name"]}.svg'] = project_card(project, rows)

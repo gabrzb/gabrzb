@@ -38,6 +38,13 @@
   ><img src="./imgs/icons/lang-prometheus.svg?v=6a74f42e331e" alt="Prometheus" title="Prometheus" width="60" height="60">
 </p>
 
+<p><img src="./imgs/headings/ai-tools.svg?v=100e32dad542" alt="AI Tools"></p>
+<p>
+  <img src="./imgs/icons/lang-claudecode.svg?v=468d5553934f" alt="Claude Code" title="Claude Code" width="60" height="60"
+  ><img src="./imgs/icons/lang-codex.svg?v=3dc9812923cf" alt="Codex" title="Codex" width="60" height="60"
+  ><img src="./imgs/icons/lang-githubcopilot.svg?v=d8cf0d5c1047" alt="GitHub Copilot" title="GitHub Copilot" width="60" height="60">
+</p>
+
 <p><img src="./imgs/headings/projects.svg?v=f183c060e473" alt="02 Projects"></p>
 
 <p>

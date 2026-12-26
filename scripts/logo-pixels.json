@@ -529,5 +529,83 @@
       "......hhdcde......",
       "........fc........"
     ]
+  },
+  "claudecode": {
+    "palette": {
+      "a": "#d97757"
+    },
+    "rows": [
+      "..................",
+      "..................",
+      "..................",
+      "..................",
+      "...aaaaaaaaaaaa...",
+      "...aaaaaaaaaaaa...",
+      "...aa.aaaaaa.aa...",
+      "...aa.aaaaaa.aa...",
+      ".aaaaaaaaaaaaaaaa.",
+      ".aaaaaaaaaaaaaaaa.",
+      "...aaaaaaaaaaaa...",
+      "...aaaaaaaaaaaa...",
+      "....a.a....a.a....",
+      "....a.a....a.a....",
+      "..................",
+      "..................",
+      "..................",
+      ".................."
+    ]
+  },
+  "codex": {
+    "palette": {
+      "a": "#a99dff",
+      "b": "#8197ff",
+      "c": "#5f78ff",
+      "d": "#3f46ff"
+    },
+    "rows": [
+      "..................",
+      "......aaaaa.......",
+      ".....aaaaaaaaaa...",
+      "...aaaaaaaaaaaaa..",
+      "..aaaaaaaaaaaaaaa.",
+      "..bbbbbbbbbbbbbbb.",
+      "..bbb.bbbbbbbbbbb.",
+      "..bbbb.bbbbbbbbb..",
+      "...bbbb.bbbbbbbb..",
+      "..cccc.cccccccccc.",
+      ".cccc.ccc....cccc.",
+      ".cccccccccccccccc.",
+      ".cccccccccccccccc.",
+      "..cccccccccccccc..",
+      "...ddddddddddddd..",
+      "....dddddddddd....",
+      ".......ddddd......",
+      ".................."
+    ]
+  },
+  "githubcopilot": {
+    "palette": {
+      "a": "#1d1c1a"
+    },
+    "rows": [
+      "..................",
+      "..................",
+      ".....aaaaaaaa.....",
+      "...aaaaaaaaaaaa...",
+      "...a....aa....a...",
+      "..aa....aa....aa..",
+      "..aa....aa....aa..",
+      "..aa...aaaa...aa..",
+      "..aaaaaa..aaaaaa..",
+      ".aa............aa.",
+      "aaa...a....a...aaa",
+      "aaa...a....a...aaa",
+      "aaa...a....a...aaa",
+      ".aa............aa.",
+      "..aaa........aaa..",
+      "....aaaaaaaaaa....",
+      "..................",
+      ".................."
+    ]
   }
 }

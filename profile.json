@@ -88,6 +88,18 @@
     {
       "id": "prometheus",
       "label": "Prometheus"
+    },
+    {
+      "id": "claudecode",
+      "label": "Claude Code"
+    },
+    {
+      "id": "codex",
+      "label": "Codex"
+    },
+    {
+      "id": "githubcopilot",
+      "label": "GitHub Copilot"
     }
   ],
   "socials": [
@@ -127,7 +139,8 @@
     "Languages",
     "Frontend",
     "Backend",
-    "DevOps"
+    "DevOps",
+    "AI Tools"
   ],
   "projects": [
     {
